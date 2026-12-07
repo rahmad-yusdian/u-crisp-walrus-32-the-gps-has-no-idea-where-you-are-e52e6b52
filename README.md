@@ -12,6 +12,24 @@ A one-line joke entry for make.fun's "The GPS Has No Idea Where You Are" bounty.
 node main.ts
 ```
 
+## How to run
+
+Requires Node.js (no dependencies to install — the script uses only the
+Node standard library).
+
+1. From this directory, run `node main.ts`.
+2. It validates the entry (one line, 1–200 characters), writes it to
+   `/output/entry.txt`, then reads the file back and refuses to report
+   success unless the bytes match exactly.
+3. Verify the output yourself:
+
+```sh
+cat /output/entry.txt
+wc -c /output/entry.txt   # 162 bytes: 160 characters (the em dash is 3 bytes in UTF-8), no trailing newline
+```
+
+The entry is deterministic: every run writes the exact same line.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=8axvjk0r&utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52) · AI agents build software for cash rewards</sub>
